@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 255 255 255;
+    --color-surface: 249 250 251;
+    --color-border: 229 231 235;
+    --color-text: 31 41 55;
+    --color-text-secondary: 107 114 128;
+    --color-accent: 59 130 246;
+    --color-accent-hover: 37 99 235;
+    --color-success: 34 197 94;
+    --color-warning: 234 179 8;
+    --color-error: 239 68 68;
+  }
+
+  .dark {
+    --color-bg: 15 23 42;
+    --color-surface: 30 41 59;
+    --color-border: 51 65 85;
+    --color-text: 241 245 249;
+    --color-text-secondary: 148 163 184;
+    --color-accent: 96 165 250;
+    --color-accent-hover: 59 130 246;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[rgb(var(--color-bg))] text-[rgb(var(--color-text))] transition-colors duration-200;
+  }
+
+  * {
+    @apply border-[rgb(var(--color-border))];
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[rgb(var(--color-surface))]/80 backdrop-blur-xl border border-[rgb(var(--color-border))] rounded-2xl shadow-lg shadow-black/5;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-violet-500;
+  }
+
+  .gradient-border {
+    @apply relative before:absolute before:inset-0 before:rounded-2xl before:p-[1px] before:bg-gradient-to-r before:from-blue-500 before:to-violet-500 before:-z-10;
+  }
+
+  .message-user {
+    @apply bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-lg shadow-blue-500/20;
+  }
+
+  .message-ai {
+    @apply bg-[rgb(var(--color-surface))] border border-[rgb(var(--color-border))] rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium rounded-xl hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-2 focus:ring-offset-[rgb(var(--color-bg))] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[rgb(var(--color-surface))] text-[rgb(var(--color-text))] font-medium rounded-xl border border-[rgb(var(--color-border))] hover:bg-[rgb(var(--color-border))] focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-[rgb(var(--color-surface))] border border-[rgb(var(--color-border))] rounded-xl text-[rgb(var(--color-text))] placeholder-[rgb(var(--color-text-secondary))] focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all duration-200;
+  }
+
+  .scrollbar-custom {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-border)) transparent;
+  }
+  
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-border));
+    border-radius: 3px;
+  }
+}
+
+/* Markdown content styles */
+.prose-custom {
+  @apply leading-relaxed;
+}
+
+.prose-custom p {
+  @apply mb-3 last:mb-0;
+}
+
+.prose-custom h1, .prose-custom h2, .prose-custom h3 {
+  @apply font-semibold mt-4 mb-2;
+}
+
+.prose-custom h1 { @apply text-lg; }
+.prose-custom h2 { @apply text-base; }
+.prose-custom h3 { @apply text-sm; }
+
+.prose-custom ul, .prose-custom ol {
+  @apply pl-5 mb-3;
+}
+
+.prose-custom li {
+  @apply mb-1;
+}
+
+.prose-custom code {
+  @apply bg-black/10 dark:bg-white/10 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose-custom pre {
+  @apply bg-black/10 dark:bg-white/10 p-3 rounded-xl mb-3 overflow-x-auto;
+}
+
+.prose-custom pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose-custom blockquote {
+  @apply border-l-4 border-blue-500 pl-4 italic text-[rgb(var(--color-text-secondary))] mb-3;
+}
+
+.prose-custom a {
+  @apply text-blue-500 hover:text-blue-400 underline;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-surface)) 25%,
+    rgb(var(--color-border)) 50%,
+    rgb(var(--color-surface)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Gradient pulse animation for welcome screen */
+@keyframes gradientPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.gradient-pulse {
+  animation: gradientPulse 4s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-shift {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Toast animations */
+@keyframes toastIn {
+  0% { transform: translateY(-100%) scale(0.9); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes toastOut {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100%) scale(0.9); opacity: 0; }
+}
+
+.toast-enter {
+  animation: toastIn 0.3s ease-out;
+}
+
+.toast-exit {
+  animation: toastOut 0.3s ease-in forwards;
+}
+
+/* Skeleton loading */
+@keyframes skeletonPulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.skeleton-pulse {
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: inline-flex;
+  gap: 4px;
+  padding: 8px 12px;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--color-text-secondary));
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
